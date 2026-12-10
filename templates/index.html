@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BoxUP</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<main>
+  <h1>BoxUP</h1>
+
+  {% if error %}
+  <p class="error">{{ error }}</p>
+  {% endif %}
+
+  <section class="card">
+    <h2>Upload</h2>
+    <form method="post" action="/upload" enctype="multipart/form-data">
+      <input type="file" name="file" required>
+      <button type="submit" class="dark">Upload</button>
+    </form>
+  </section>
+
+  {% if code %}
+  <section class="card code-box">
+    <span class="label">Your code</span>
+    <span class="code">{{ code }}</span>
+    <span class="label">{{ filename }}</span>
+  </section>
+  {% endif %}
+
+  <section class="card">
+    <form method="get" action="/download">
+      <label for="code"><h2>Download</h2></label>
+      <input id="code" type="text" name="code" maxlength="6" placeholder="Enter code" autocomplete="off" required>
+      <button type="submit" class="accent">Download</button>
+    </form>
+  </section>
+  <p class="footer">Storage: {{ storage_mode }}</p>
+</main>
+</body>
+</html>
